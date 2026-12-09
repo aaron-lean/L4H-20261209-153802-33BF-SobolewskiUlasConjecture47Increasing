@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153802-33BF-SobolewskiUlasConjecture47Increasing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s(u)$ be the sum of the binary digits of a nonnegative integer $u$. For $n\\ge 1$, put\n$$\nH(n,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<n}.\n$$\nFor each integer $k\\ge 0$, set $n_k=\\lceil 2^{k+2}/3\\rceil$. Prove that $|H(n,1)|$ is strictly increasing on each integer interval $[n_k,2^{k+1}+1]$. Equivalently, for all integers $k\\ge 0$ and $n_k\\le a<b\\le 2^{k+1}+1$, show that\n$$\n|H(a,1)|<|H(b,1)|.\n$$",
+          "title": "Sobolewski–Ulas Conjecture 4.7(1) on increasing absolute values of binary digit sum Hankel determinants",
+          "value": "The conjecture would describe how the determinant magnitudes grow from each order $n_k$, where their values are explicitly known, all the way to order $2^{k+1}+1$. It would give uniform order comparisons across infinitely many intervals."
+        },
+        "zh": {
+          "statement": "设 $s(u)$ 为非负整数 $u$ 的二进制数位和。对 $n\\ge 1$，定义\n$$\nH(n,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<n}.\n$$\n对每个整数 $k\\ge 0$，令 $n_k=\\lceil 2^{k+2}/3\\rceil$。证明 $|H(n,1)|$ 在每个整数闭区间 $[n_k,2^{k+1}+1]$ 上严格递增。等价地，对所有整数 $k\\ge 0$ 及 $n_k\\le a<b\\le 2^{k+1}+1$，证明\n$$\n|H(a,1)|<|H(b,1)|.\n$$",
+          "title": "Sobolewski–Ulas 猜想 4.7（1）：二进制数位和 Hankel 行列式绝对值的严格递增性",
+          "value": "每个区间的起点 $n_k$ 都已有显式求值。该猜想要求统一控制此后各阶行列式绝对值的增长，直至阶数 $2^{k+1}+1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§4.2, p. 19, Conjecture 4.7(1)",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas give a general recurrence in Theorem 4.2, evaluate the left endpoints with |H(n_k,1)| = k+1 in Theorem 4.4, and give exact values at the orders 2^m−1, 2^m and 2^m+1 for m ≥ 2 in Proposition 4.5. The last three values imply the two adjacent comparisons at the right ends of the conjectured intervals for k ≥ 1. The k = 0 interval is covered by the initial values listed in §1.1.",
+        "revision": "2b8faa5e74749e0aed8f4090f27e37c10318b268",
+        "sha256": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816"
+      },
+      "state": "preparing",
+      "target_digest": "62dab2cf0c14c5f1da2c3dadcb28616fa8a1092a1082824980d191df593bc256"
+    }
+  }
 }
