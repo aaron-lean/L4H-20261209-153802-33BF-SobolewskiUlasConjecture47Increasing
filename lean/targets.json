@@ -24,6 +24,30 @@
           "value": "每个区间的起点 $n_k$ 都已有显式求值。该猜想要求统一控制此后各阶行列式绝对值的增长，直至阶数 $2^{k+1}+1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold starts at two, so all compared orders are positive. Both endpoints enter the comparison through weak bounds, and the strict order excludes equal indices.",
+        "correspondence": {
+          "conclusion": "The natural absolute value of the integer determinant at the smaller order is strictly smaller than that at the larger order.",
+          "correspondence": "The paper’s complex determinant is the image of the integer determinant at parameter one. The index bounds recover the same discrete closed intervals and the natural magnitude order is preserved.",
+          "definitions": "Page three defines the weighted digit sum and determinant with zero-based indices. Taking parameter one gives the ordinary binary digit sum. Page seventeen gives the ceiling threshold and its equivalent recurrence.",
+          "hypotheses": "The parameter is nonnegative. Both orders lie in the closed interval, and the first order is strictly smaller than the second.",
+          "reviewer": "site-review-gyHJ9qLTze30VyBcayl7UI91rnoarKkFm7ruP0mMtzM",
+          "scope": "The first numbered item is the entire frozen target. The separate decreasing interval and the ensuing statement about maxima have their own conclusions.",
+          "source_statement": "Sobolewski and Ulas, arXiv version one, section 4.2, page nineteen, Conjecture 4.7, first numbered item. It asserts strict increase on every specified interval."
+        },
+        "dependencies": "The digit expansion and determinant come from Mathlib. Casting integer determinants into the complex numbers preserves the determinant and its magnitude at parameter one. No separate research theorem is assumed.",
+        "domains": "Natural numbers index binary digit inputs, matrix orders and the interval parameter. The matrix entries and determinants are integers. The compared magnitudes are natural numbers.",
+        "evidence": {
+          "audit_sha256": "45c42ceb17c765e4dd27577f5a88bf6547e2fcaf212211cd1c3cbfe14ebd4bd8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bffabed6fc602df153f8ab1aa139373969970d28faead82f8a16f8d60326c97c"
+        },
+        "nonvacuity": "Each interval has at least two orders because its threshold is at most the corresponding power of two and its right endpoint is one greater. The first interval runs from order two through order three.",
+        "preparer": "site-publication-2b8faa5e74749e0aed8f4090f27e37c10318b268",
+        "reviewer": "site-review-gyHJ9qLTze30VyBcayl7UI91rnoarKkFm7ruP0mMtzM",
+        "source_sha256": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816",
+        "target_digest": "62dab2cf0c14c5f1da2c3dadcb28616fa8a1092a1082824980d191df593bc256"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "2b8faa5e74749e0aed8f4090f27e37c10318b268",
         "sha256": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "62dab2cf0c14c5f1da2c3dadcb28616fa8a1092a1082824980d191df593bc256"
     }
   }
