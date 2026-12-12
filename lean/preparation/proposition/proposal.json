@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s(u)$ be the sum of the binary digits of a nonnegative integer $u$.",
+      "id": "binary-digit-sum",
+      "lean_fragment": "def SobolewskiUlasHankelIncreasing.digitSum (u : ℕ) : ℤ :=\n  Int.ofNat (Nat.digits 2 u).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The intervals include both endpoints. At $t=1$, all entries are integers, so the determinant and its absolute value can be computed in $\\mathbb{Z}$.",
+      "id": "integer-specialization",
+      "lean_fragment": "def SobolewskiUlasHankelIncreasing.digitSum (u : ℕ) : ℤ :=\n  Int.ofNat (Nat.digits 2 u).sum\n\n/-- The order-n Hankel determinant for the ordinary binary digit sum. -/\ndef SobolewskiUlasHankelIncreasing.hankel (n : ℕ) : ℤ :=\n  (Matrix.of fun i j : Fin n => SobolewskiUlasHankelIncreasing.digitSum (i.val + j.val)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, put\n$$\nH(n,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<n}.\n$$",
+      "id": "hankel-determinant",
+      "lean_fragment": "def SobolewskiUlasHankelIncreasing.hankel (n : ℕ) : ℤ :=\n  (Matrix.of fun i j : Fin n => SobolewskiUlasHankelIncreasing.digitSum (i.val + j.val)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 0$, set $n_k=\\lceil 2^{k+2}/3\\rceil$.",
+      "id": "left-endpoint",
+      "lean_fragment": "def SobolewskiUlasHankelIncreasing.threshold (k : ℕ) : ℕ :=\n  (2 ^ (k + 2) + 2) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $|H(n,1)|$ is strictly increasing on each integer interval $[n_k,2^{k+1}+1]$. Equivalently, for all integers $k\\ge 0$ and $n_k\\le a<b\\le 2^{k+1}+1$, show that",
+      "id": "closed-interval",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k a b : ℕ,\n    SobolewskiUlasHankelIncreasing.threshold k ≤ a →\n    a < b →\n    b ≤ 2 ^ (k + 1) + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for all integers $k\\ge 0$ and $n_k\\le a<b\\le 2^{k+1}+1$, show that\n$$\n|H(a,1)|<|H(b,1)|.\n$$",
+      "id": "strict-absolute-value-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k a b : ℕ,\n    SobolewskiUlasHankelIncreasing.threshold k ≤ a →\n    a < b →\n    b ≤ 2 ^ (k + 1) + 1 →\n    (SobolewskiUlasHankelIncreasing.hankel a).natAbs <\n      (SobolewskiUlasHankelIncreasing.hankel b).natAbs",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b8faa5e74749e0aed8f4090f27e37c10318b268",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the ordinary binary digit sum and its Hankel determinant over the integers. It requires a strict comparison of magnitudes for every pair of increasing orders lying in the same specified closed interval.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas formulated this subquestion in the first version of their paper. They give a general recurrence, evaluate all left endpoints, and give formulas for the orders at and immediately beside powers of two. Those formulas cover the final two comparisons in the intervals after the first.",
+      "motivation": "The authors observed long stretches of increasing and decreasing determinant magnitudes in their experiments. Their first subquestion asks for a uniform description of the increase from each explicitly evaluated left endpoint to the nearby order just above a power of two.",
+      "statement": "Let $s(u)$ be the sum of the binary digits of a nonnegative integer $u$. For $n\\ge 1$, put\n$$\nH(n,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<n}.\n$$\nFor each integer $k\\ge 0$, set $n_k=\\lceil 2^{k+2}/3\\rceil$. Prove that $|H(n,1)|$ is strictly increasing on each integer interval $[n_k,2^{k+1}+1]$. Equivalently, for all integers $k\\ge 0$ and $n_k\\le a<b\\le 2^{k+1}+1$, show that\n$$\n|H(a,1)|<|H(b,1)|.\n$$",
+      "title": "Sobolewski–Ulas Conjecture 4.7(1) on increasing absolute values of binary digit sum Hankel determinants"
+    },
+    "zh": {
+      "contribution": "形式化陈述用普通二进制数位和构造整数 Hankel 行列式，并要求在每个指定闭区间内，任意两个严格递增的阶数对应的行列式绝对值也严格递增。",
+      "credit": "巴尔托什·索博莱夫斯基和马切伊·乌拉斯在论文第一版提出此问。他们给出了通用递推，求出了所有左端点的取值，也给出了二的幂及其相邻阶数的公式。首段以后的每段末尾两次比较可由这些公式得到。",
+      "motivation": "作者在计算中观察到行列式绝对值长段递增与递减的现象。第一子问要求从每个已有显式求值的左端点出发，一直比较到比相应二的幂大一的阶数，建立统一的严格递增结论。",
+      "statement": "设 $s(u)$ 为非负整数 $u$ 的二进制数位和。对 $n\\ge 1$，定义\n$$\nH(n,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<n}.\n$$\n对每个整数 $k\\ge 0$，令 $n_k=\\lceil 2^{k+2}/3\\rceil$。证明 $|H(n,1)|$ 在每个整数闭区间 $[n_k,2^{k+1}+1]$ 上严格递增。等价地，对所有整数 $k\\ge 0$ 及 $n_k\\le a<b\\le 2^{k+1}+1$，证明\n$$\n|H(a,1)|<|H(b,1)|.\n$$",
+      "title": "Sobolewski–Ulas 猜想 4.7（1）：二进制数位和 Hankel 行列式绝对值的严格递增性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153802-33BF-SobolewskiUlasConjecture47Increasing",
+  "review_scope": {
+    "boundary_cases": "The threshold starts at two, so all compared orders are positive. Both endpoints enter the comparison through weak bounds, and the strict order excludes equal indices.",
+    "correspondence": {
+      "conclusion": "The natural absolute value of the integer determinant at the smaller order is strictly smaller than that at the larger order.",
+      "correspondence": "The paper’s complex determinant is the image of the integer determinant at parameter one. The index bounds recover the same discrete closed intervals and the natural magnitude order is preserved.",
+      "definitions": "Page three defines the weighted digit sum and determinant with zero-based indices. Taking parameter one gives the ordinary binary digit sum. Page seventeen gives the ceiling threshold and its equivalent recurrence.",
+      "hypotheses": "The parameter is nonnegative. Both orders lie in the closed interval, and the first order is strictly smaller than the second.",
+      "reviewer": "site-review-gyHJ9qLTze30VyBcayl7UI91rnoarKkFm7ruP0mMtzM",
+      "scope": "The first numbered item is the entire frozen target. The separate decreasing interval and the ensuing statement about maxima have their own conclusions.",
+      "source_statement": "Sobolewski and Ulas, arXiv version one, section 4.2, page nineteen, Conjecture 4.7, first numbered item. It asserts strict increase on every specified interval."
+    },
+    "dependencies": "The digit expansion and determinant come from Mathlib. Casting integer determinants into the complex numbers preserves the determinant and its magnitude at parameter one. No separate research theorem is assumed.",
+    "domains": "Natural numbers index binary digit inputs, matrix orders and the interval parameter. The matrix entries and determinants are integers. The compared magnitudes are natural numbers.",
+    "nonvacuity": "Each interval has at least two orders because its threshold is at most the corresponding power of two and its right endpoint is one greater. The first interval runs from order two through order three.",
+    "preparer": "site-publication-2b8faa5e74749e0aed8f4090f27e37c10318b268",
+    "reviewer": "site-review-gyHJ9qLTze30VyBcayl7UI91rnoarKkFm7ruP0mMtzM",
+    "source_sha256": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816",
+    "target_digest": "62dab2cf0c14c5f1da2c3dadcb28616fa8a1092a1082824980d191df593bc256"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§4.2, p. 19, Conjecture 4.7(1)",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas give a general recurrence in Theorem 4.2, evaluate the left endpoints with |H(n_k,1)| = k+1 in Theorem 4.4, and give exact values at the orders 2^m−1, 2^m and 2^m+1 for m ≥ 2 in Proposition 4.5. The last three values imply the two adjacent comparisons at the right ends of the conjectured intervals for k ≥ 1. The k = 0 interval is covered by the initial values listed in §1.1.",
+    "revision": "2b8faa5e74749e0aed8f4090f27e37c10318b268",
+    "sha256": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816"
+  },
+  "source_digest": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816",
+  "sources": {
+    "README.md": {
+      "sha256": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Nat.Digits.Defs\n\n/-- The ordinary sum of the binary digits of a natural number. -/\ndef SobolewskiUlasHankelIncreasing.digitSum (u : ℕ) : ℤ :=\n  Int.ofNat (Nat.digits 2 u).sum\n\n/-- The order-n Hankel determinant for the ordinary binary digit sum. -/\ndef SobolewskiUlasHankelIncreasing.hankel (n : ℕ) : ℤ :=\n  (Matrix.of fun i j : Fin n => SobolewskiUlasHankelIncreasing.digitSum (i.val + j.val)).det\n\n/-- The ceiling of 2^(k+2)/3. -/\ndef SobolewskiUlasHankelIncreasing.threshold (k : ℕ) : ℕ :=\n  (2 ^ (k + 2) + 2) / 3\n\n/-- Sobolewski–Ulas Conjecture 4.7(1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k a b : ℕ,\n    SobolewskiUlasHankelIncreasing.threshold k ≤ a →\n    a < b →\n    b ≤ 2 ^ (k + 1) + 1 →\n    (SobolewskiUlasHankelIncreasing.hankel a).natAbs <\n      (SobolewskiUlasHankelIncreasing.hankel b).natAbs\n",
+    "state": "preparing",
+    "target_digest": "62dab2cf0c14c5f1da2c3dadcb28616fa8a1092a1082824980d191df593bc256"
+  },
+  "target_id": "proposition"
+}

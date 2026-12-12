@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Input zero contributes zero, so the top-left entry of each positive-order Hankel matrix is included.",
+      "clause": "binary-digit-sum",
+      "conclusion": "The integer returned by digitSum equals the ordinary binary digit sum for each input in the manuscript.",
+      "definitions": "The digits of a number in base two are zeros and ones. Their sum is the ordinary digit sum, and the order of the list of digits has no effect.",
+      "dependencies": "Mathlib supplies Nat.digits. The sum uses natural digits and Int.ofNat embeds the sum into the integers.",
+      "hypotheses": "The base is fixed at two. There is no positivity assumption on the input of the digit sum.",
+      "nonvacuity": "For instance, the number three has two binary digits equal to one and contributes the integer two.",
+      "quantifiers": "The definition takes every nonnegative integer as input, represented by a natural number in Lean.",
+      "scope_and_credit": "The digit sum is the weight-one specialization of the definition on page three of Sobolewski and Ulas, used in their first monotonicity subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer computation handles zero and negative determinants and both interval endpoints.",
+      "clause": "integer-specialization",
+      "conclusion": "Embedding the integer matrix entries into the complex numbers preserves its determinant by the ring-homomorphism property. The magnitude of this embedded integer is its natural absolute value.",
+      "definitions": "Setting the polynomial parameter to one assigns weight one to every binary digit, so every matrix entry is an integer.",
+      "dependencies": "Matrix.det uses finite sums and products and commutes with the integer embedding. Int.natAbs gives the magnitude compared by the Lean target.",
+      "hypotheses": "The paper defines weighted matrices over the complex numbers. The frozen conjecture fixes the parameter to one.",
+      "nonvacuity": "The values on page two include a negative determinant at order two and a positive determinant at order three.",
+      "quantifiers": "Each input to the digit sum and each entry of every matrix used at a compared order is covered.",
+      "scope_and_credit": "The specialization uses Sobolewski and Ulas’s definitions on page three and the parameter explicitly specified in Conjecture 4.7, item one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final row and column have index one less than the order. Their sum is taken in the natural numbers and may be at least the order.",
+      "clause": "hankel-determinant",
+      "conclusion": "The integer determinant defined by hankel gives the paper’s determinant at parameter one after the integer embedding.",
+      "definitions": "The entry is the binary digit sum of the ordinary natural sum of the row and column indices. Matrix.of and Matrix.det form the matrix and its determinant.",
+      "dependencies": "Mathlib supplies the determinant. Fin and its val projection express exactly the zero-based row and column bounds.",
+      "hypotheses": "The paper defines the determinant for positive order. Every order occurring in the Lean comparison is at least two by the left endpoint bound.",
+      "nonvacuity": "At order two the rows are zero followed by one and one followed by one, giving determinant negative one as listed in the paper.",
+      "quantifiers": "For each positive order, the row index and the column index range independently from zero up to but excluding the order.",
+      "scope_and_credit": "The matrix and the determinant are defined in section 1.1 on page three of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the numerator is four and the threshold is two, as specified before equation nine.",
+      "clause": "left-endpoint",
+      "conclusion": "If the numerator is three times a quotient plus a remainder of zero, one or two, the adjusted division gives that quotient in the zero case and its successor in the other two cases.",
+      "definitions": "For a nonnegative numerator, adding two before natural division by three gives the ceiling of the quotient by three.",
+      "dependencies": "Lean uses natural-number powers and division. The ceiling identity accounts for the conversion from the source expression.",
+      "hypotheses": "The numerator is two raised to the parameter plus two, with that entire sum in the exponent.",
+      "nonvacuity": "The threshold is at most two raised to the parameter plus one, since the unrounded ratio is at most that integer. Adding one to the latter power gives a strictly larger upper endpoint.",
+      "quantifiers": "The interval parameter is an arbitrary natural number and includes zero.",
+      "scope_and_credit": "The ceiling is explicit on pages three and seventeen. Page seventeen gives its equivalent recurrence in equation nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For parameter zero, the pair of endpoints is two and three. For parameter one, it is three and five. The natural domain also includes the parameter zero required by the source.",
+      "clause": "closed-interval",
+      "conclusion": "The three hypotheses describe precisely a pair in the same closed interval with the first order strictly less than the second.",
+      "definitions": "The left endpoint is the ceiling threshold. The right endpoint is two raised to the successor of the parameter, followed by addition of one.",
+      "dependencies": "The natural order on indices agrees with the integer order on the source interval because the left endpoint is at least two.",
+      "hypotheses": "The lower bound on the smaller order and the upper bound on the larger order are weak inequalities. The comparison of the two orders is strict.",
+      "nonvacuity": "The right endpoint strictly exceeds the left endpoint for every parameter. In particular each interval has a pair of distinct orders.",
+      "quantifiers": "The Lean target ranges universally over the natural parameter and both natural orders. Each ordered pair in each specified interval is included.",
+      "scope_and_credit": "Conjecture 4.7, item one, names the interval before the putative peak. The next numbered item starts at that peak and ends at the succeeding threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities compare the endpoints when chosen and exclude equal indices. Equal magnitudes at distinct ordered indices would violate the conclusion.",
+      "clause": "strict-absolute-value-order",
+      "conclusion": "The magnitude at the smaller order must be strictly smaller than the magnitude at the larger order. This is the increasing direction of the first item.",
+      "definitions": "The quantities compared are the natural absolute values of the two signed integer determinants from the same Hankel definition.",
+      "dependencies": "The assertion uses Mathlib’s determinant and the integer absolute value. Transitivity of strict order makes an adjacent formulation equivalent on integer intervals.",
+      "hypotheses": "The three interval and order hypotheses exhaust the assumptions. The paper gives no sign, parity or nonvanishing hypothesis for this comparison.",
+      "nonvacuity": "At parameter zero the first two magnitudes in the given range are one and two, so the only comparison in that interval is a genuine instance.",
+      "quantifiers": "Every ordered pair of distinct indices in each interval must satisfy the same strict comparison of magnitudes.",
+      "scope_and_credit": "The original statement is due to Bartosz Sobolewski and Maciej Ulas. Their theorem on the left endpoints and formulas near powers of two are partial results for this task.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bffabed6fc602df153f8ab1aa139373969970d28faead82f8a16f8d60326c97c",
+  "repository": "lean4human/L4H-20261209-153802-33BF-SobolewskiUlasConjecture47Increasing",
+  "reviewer_operation": "site-review-gyHJ9qLTze30VyBcayl7UI91rnoarKkFm7ruP0mMtzM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text preserves every part of the original first numbered item. The page three definitions give the ordinary digit sum and determinant after specialization to parameter one. The threshold on page seventeen agrees with natural division after adding two. Page nineteen gives the full closed interval and strict increasing direction. Every compared order is at least two. The two in-interval bounds and order hypothesis express precisely the original comparison. The second numbered item makes its own decreasing assertion on the subsequent interval.",
+  "source_digest": "b50d32b96619ac1b3c7c94a52f75732b193420e7a84d5833ae2f27a446e9b816",
+  "target_id": "proposition"
+}
